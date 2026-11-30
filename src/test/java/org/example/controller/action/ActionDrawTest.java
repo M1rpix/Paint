@@ -1,8 +1,8 @@
 package org.example.controller.action;
 
 import org.example.controller.state.UndoMachine;
-import org.example.model.Factory.ShapeState;
-import org.example.model.Factory.ShapeType;
+import org.example.model.factory.ShapeState;
+import org.example.model.factory.ShapeType;
 import org.example.model.Model;
 import org.example.model.MyShape;
 import org.junit.jupiter.api.BeforeEach;

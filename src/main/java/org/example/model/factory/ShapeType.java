@@ -1,4 +1,4 @@
-package org.example.model.Factory;
+package org.example.model.factory;
 
 import org.example.model.MyShape;
 import org.example.model.fill.FillBehavior;

@@ -1,6 +1,6 @@
 package org.example.view.menu;
 
-import org.example.model.Factory.ShapeState;
+import org.example.model.factory.ShapeState;
 
 import javax.swing.JRadioButtonMenuItem;
 

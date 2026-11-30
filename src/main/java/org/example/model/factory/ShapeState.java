@@ -1,4 +1,4 @@
-package org.example.model.Factory;
+package org.example.model.factory;
 
 import java.awt.*;
 import java.util.Objects;

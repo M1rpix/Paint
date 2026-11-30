@@ -1,6 +1,6 @@
 package org.example.controller.action;
 
-import org.example.model.Factory.ShapeState;
+import org.example.model.factory.ShapeState;
 import org.example.model.Model;
 import org.example.model.MyShape;
 import org.example.model.ShapeFactory;

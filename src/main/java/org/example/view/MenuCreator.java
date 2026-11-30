@@ -1,11 +1,10 @@
 package org.example.view;
 
 import org.example.controller.Controller;
-import org.example.controller.action.ActionDraw;
 import org.example.controller.action.AppAction;
 import org.example.controller.state.UndoMachine;
-import org.example.model.Factory.ShapeState;
-import org.example.model.Factory.ShapeType;
+import org.example.model.factory.ShapeState;
+import org.example.model.factory.ShapeType;
 import org.example.view.menu.AppCommand;
 import org.example.view.menu.CommandActionListener;
 import org.example.view.menu.SwitchFill;
