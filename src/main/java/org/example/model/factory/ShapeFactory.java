@@ -1,7 +1,6 @@
-package org.example.model;
+package org.example.model.factory;
 
-import org.example.model.factory.ShapeState;
-import org.example.model.factory.ShapeType;
+import org.example.model.MyShape;
 import org.example.model.fill.Fill;
 import org.example.model.fill.FillBehavior;
 import org.example.model.fill.NoFill;

@@ -1,18 +1,14 @@
 package org.example.controller.action;
 
+import org.example.model.factory.ShapeFactory;
 import org.example.model.factory.ShapeState;
 import org.example.model.Model;
 import org.example.model.MyShape;
-import org.example.model.ShapeFactory;
 
 import java.awt.Point;
 import java.awt.geom.Rectangle2D;
 
-/**
- * Стратегия «рисование фигуры». Один и тот же объект обслуживает много фигур подряд:
- * после отпускания кнопки мыши готовая команда забирается через {@link #takeCompletedAction()},
- * и цикл начинается заново.
- */
+
 public class ActionDraw implements AppAction {
 
     private final Model model;
