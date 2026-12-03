@@ -87,6 +87,11 @@ public class ActionDraw implements AppAction {
     }
 
     @Override
+    public AppAction takeCommand() {
+        return takeCompletedAction();
+    }
+
+    @Override
     public void execute() {
         if (drawableShape != null && !model.getShapes().contains(drawableShape)) {
             model.addShape(drawableShape);

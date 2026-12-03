@@ -19,6 +19,10 @@ public interface AppAction {
     default void mouseReleased(Point point) {
     }
 
+    default AppAction takeCommand() {
+        return null;
+    }
+
     default boolean isEnabled() {
         return true;
     }

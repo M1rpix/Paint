@@ -86,6 +86,11 @@ public class ActionSelect implements AppAction {
     }
 
     @Override
+    public AppAction takeCommand() {
+        return createChangeAction();
+    }
+
+    @Override
     public void execute() {
     }
 

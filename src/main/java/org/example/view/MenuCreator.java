@@ -1,12 +1,17 @@
 package org.example.view;
 
 import org.example.controller.Controller;
-import org.example.controller.action.AppAction;
 import org.example.controller.state.UndoMachine;
 import org.example.model.factory.ShapeState;
 import org.example.model.factory.ShapeType;
 import org.example.view.menu.AppCommand;
+import org.example.view.menu.ClearCanvas;
 import org.example.view.menu.CommandActionListener;
+import org.example.view.menu.PickColor;
+import org.example.view.menu.RotateLeft;
+import org.example.view.menu.RotateRight;
+import org.example.view.menu.SetColor;
+import org.example.view.menu.SwitchActionMode;
 import org.example.view.menu.SwitchFill;
 import org.example.view.menu.SwitchRedo;
 import org.example.view.menu.SwitchShape;
@@ -17,7 +22,6 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
-import javax.swing.JColorChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -87,19 +91,19 @@ public class MenuCreator {
         ArrayList<AbstractAction> items = new ArrayList<>();
 
         items.add(createToolBarItem("draw", "Рисовать", "Режим рисования (F1)",
-                () -> selectAction(controller.getActions().get(0))));
+                new SwitchActionMode(controller, controller.getActions().get(0))));
         items.add(createToolBarItem("select", "Выделять", "Выделение и перетаскивание (F2)",
-                () -> selectAction(controller.getActions().get(1))));
+                new SwitchActionMode(controller, controller.getActions().get(1))));
         items.add(createToolBarItem("rotate_left", "Повернуть влево", "Повернуть выбранную фигуру на 15° влево (Ctrl+[)",
-                controller::rotateSelectedCounterClockwise));
+                new RotateLeft(controller)));
         items.add(createToolBarItem("rotate_right", "Повернуть вправо", "Повернуть выбранную фигуру на 15° вправо (Ctrl+])",
-                controller::rotateSelectedClockwise));
+                new RotateRight(controller)));
         items.add(createToolBarItem("fill", "С заливкой", "Фигуры с заливкой",
-                () -> new SwitchFill(true, shapeState, fillItem, noFillItem).execute()));
+                new SwitchFill(true, shapeState, fillItem, noFillItem)));
         items.add(createToolBarItem("no_fill", "Без заливки", "Фигуры только контуром",
-                () -> new SwitchFill(false, shapeState, fillItem, noFillItem).execute()));
+                new SwitchFill(false, shapeState, fillItem, noFillItem)));
         items.add(createToolBarItem("clear", "Очистить", "Очистить холст",
-                controller::clearAll));
+                new ClearCanvas(controller)));
 
         return items;
     }
@@ -133,23 +137,21 @@ public class MenuCreator {
         return action;
     }
 
-    private void selectAction(AppAction target) {
-        controller.switchAction(target);
-    }
-
     private JMenu createActionMenu() {
         JMenu actionMenu = new JMenu("Действие");
         ButtonGroup group = new ButtonGroup();
 
         JRadioButtonMenuItem drawItem = new JRadioButtonMenuItem("Рисовать", true);
         drawItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F1, 0));
-        drawItem.addActionListener(event -> selectAction(controller.getActions().get(0)));
+        drawItem.addActionListener(new CommandActionListener(
+                new SwitchActionMode(controller, controller.getActions().get(0))));
         actionMenu.add(drawItem);
         group.add(drawItem);
 
         JRadioButtonMenuItem selectItem = new JRadioButtonMenuItem("Выделять", false);
         selectItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F2, 0));
-        selectItem.addActionListener(event -> selectAction(controller.getActions().get(1)));
+        selectItem.addActionListener(new CommandActionListener(
+                new SwitchActionMode(controller, controller.getActions().get(1))));
         actionMenu.add(selectItem);
         group.add(selectItem);
 
@@ -181,18 +183,18 @@ public class MenuCreator {
 
         JRadioButtonMenuItem rotateLeft = new JRadioButtonMenuItem("Повернуть влево на 15°");
         rotateLeft.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_OPEN_BRACKET, KeyEvent.CTRL_DOWN_MASK));
-        rotateLeft.addActionListener(event -> controller.rotateSelectedCounterClockwise());
+        rotateLeft.addActionListener(new CommandActionListener(new RotateLeft(controller)));
         editMenu.add(rotateLeft);
 
         JRadioButtonMenuItem rotateRight = new JRadioButtonMenuItem("Повернуть вправо на 15°");
         rotateRight.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_CLOSE_BRACKET, KeyEvent.CTRL_DOWN_MASK));
-        rotateRight.addActionListener(event -> controller.rotateSelectedClockwise());
+        rotateRight.addActionListener(new CommandActionListener(new RotateRight(controller)));
         editMenu.add(rotateRight);
 
         editMenu.addSeparator();
 
         JRadioButtonMenuItem clear = new JRadioButtonMenuItem("Очистить холст");
-        clear.addActionListener(event -> controller.clearAll());
+        clear.addActionListener(new CommandActionListener(new ClearCanvas(controller)));
         editMenu.add(clear);
 
         return editMenu;
@@ -221,20 +223,15 @@ public class MenuCreator {
         JMenu colorMenu = new JMenu("Цвет");
 
         JRadioButtonMenuItem redItem = new JRadioButtonMenuItem("Красный", true);
-        redItem.addActionListener(event -> shapeState.setColor(Color.RED));
+        redItem.addActionListener(new CommandActionListener(new SetColor(shapeState, Color.RED)));
         colorMenu.add(redItem);
 
         JRadioButtonMenuItem blueItem = new JRadioButtonMenuItem("Синий", false);
-        blueItem.addActionListener(event -> shapeState.setColor(Color.BLUE));
+        blueItem.addActionListener(new CommandActionListener(new SetColor(shapeState, Color.BLUE)));
         colorMenu.add(blueItem);
 
         JRadioButtonMenuItem rgbItem = new JRadioButtonMenuItem("Выбор цвета");
-        rgbItem.addActionListener(event -> {
-            Color color = JColorChooser.showDialog(null, "Выбор цвета", shapeState.getColor());
-            if (color != null) {
-                shapeState.setColor(color);
-            }
-        });
+        rgbItem.addActionListener(new CommandActionListener(new PickColor(shapeState)));
         colorMenu.add(rgbItem);
 
         ButtonGroup group = new ButtonGroup();

@@ -79,13 +79,7 @@ public class Controller {
 
     public void mouseReleased(Point point) {
         action.mouseReleased(point);
-
-        if (action instanceof ActionDraw) {
-            // Команда рисования ссылается на только что созданную фигуру.
-            saveToHistory(((ActionDraw) action).takeCompletedAction());
-        } else if (action instanceof ActionSelect) {
-            saveToHistory(((ActionSelect) action).createChangeAction());
-        }
+        saveToHistory(action.takeCommand());
     }
 
     private void saveToHistory(AppAction change) {
@@ -126,9 +120,6 @@ public class Controller {
         action.setEnabled(false);
         action = target;
         action.setEnabled(true);
-        if (!(action instanceof ActionSelect)) {
-            model.setSelectedShape(null);
-        }
         model.fireChange();
     }
 
